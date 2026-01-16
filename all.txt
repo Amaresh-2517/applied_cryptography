@@ -1,0 +1,174 @@
+Playfair Cipher.........................................................................................................
+from crypto_lib import playfair_encrypt
+
+key = input("Enter key: ")
+pt = input("Enter plaintext: ")
+
+ct = playfair_encrypt(pt, key)
+print("Ciphertext:", ct)
+
+print("Note: Only encryption implemented in this function.")
+
+
+vigener................................................................................................................
+
+from crypto_lib import vigenere
+
+key = input("Enter key: ")
+pt = input("Enter plaintext: ")
+
+ct = vigenere(pt, key, True)
+print("Ciphertext:", ct)
+
+dt = vigenere(ct, key, False)
+print("Decrypted :", dt)
+
+
+des...............................................................................................................
+
+from crypto_lib import des_encrypt, des_decrypt
+
+key = input("Enter key: ").encode()
+pt = input("Enter plaintext: ").encode()
+
+ct = des_encrypt(pt, key)
+print("Ciphertext:", ct.hex())
+
+dt = des_decrypt(ct, key).decode()
+print("Decrypted :", dt)
+
+
+idea.................................................................................................................
+
+
+from crypto_lib import idea_encrypt, idea_decrypt
+
+key = input("Enter key: ").encode()
+pt = input("Enter plaintext: ").encode()
+
+ct = idea_encrypt(pt, key)
+print("Ciphertext:", ct.hex())
+
+dt = idea_decrypt(ct, key).decode()
+print("Decrypted :", dt)
+
+
+
+rsa..................................................................................................................
+
+from crypto_lib import rsa_keygen, rsa_encrypt, rsa_decrypt
+
+p = int(input("Enter prime p: "))
+q = int(input("Enter prime q: "))
+msg = int(input("Enter numeric message: "))
+
+n, e, d = rsa_keygen(p, q)
+
+ct = rsa_encrypt(n, e, msg)
+print("Ciphertext:", ct)
+
+pt = rsa_decrypt(n, d, ct)
+print("Decrypted :", pt)
+
+
+
+
+diffie_hellman.................................................................................................................
+
+from crypto_lib import diffie_hellman
+
+p = int(input("Enter prime p: "))
+g = int(input("Enter g: "))
+a = int(input("Enter private key A: "))
+b = int(input("Enter private key B: "))
+
+A, B, s1, s2 = diffie_hellman(p, g, a, b)
+
+print("Public key A:", A)
+print("Public key B:", B)
+print("Shared keys :", s1, s2)
+
+
+
+
+sha1................................................................................................................
+
+
+from crypto_lib import sha1_hash
+
+msg = input("Enter message: ")
+digest = sha1_hash(msg)
+
+print("SHA1 Hash:", digest)
+
+
+
+mac....................................................................................................................
+
+from crypto_lib import mac_sha1
+
+key = input("Enter key: ")
+msg = input("Enter message: ")
+
+mac = mac_sha1(key, msg)
+print("Message Authentication Code:", mac)
+
+
+dsss.......................................................................................................................
+
+from crypto_lib import dss_keygen, dss_sign, dss_verify
+
+msg = input("Enter message: ")
+
+p,q,g,x,y = dss_keygen()
+sig = dss_sign(p,q,g,x,msg)
+
+print("Signature:", sig)
+print("Verified :", dss_verify(p,q,g,y,msg,sig))
+
+
+rc4.....................................................................................................................
+
+from crypto_lib import rc4
+
+key = input("Enter key: ")
+pt = input("Enter plaintext: ")
+
+ct = rc4(key, pt)
+print("Ciphertext:", ct)
+
+dt = rc4(key, ct)
+print("Decrypted :", dt)
+
+
+
+a5....................................................................................................................
+
+from crypto_lib import a5
+
+key = input("Enter key: ")
+pt = input("Enter plaintext: ").encode()
+
+ct = a5(key, pt)
+print("Ciphertext (hex):", ct.hex())
+
+dt = a5(key, ct).decode()
+print("Decrypted :", dt)
+
+
+rail fence cipher......................................................................................................................
+
+from crypto_lib import rail_fence_encrypt, rail_fence_decrypt
+
+pt = input("Enter plaintext: ")
+rails = int(input("Enter number of rails: "))
+
+ct = rail_fence_encrypt(pt, rails)
+print("Ciphertext:", ct)
+
+dt = rail_fence_decrypt(ct, rails)
+print("Decrypted :", dt)
+
+ceaser cipher.....................................................................................................
+
+
